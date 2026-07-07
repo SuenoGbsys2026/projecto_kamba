@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="es">
     <head>
@@ -12,9 +13,9 @@
                 color: #033549;
             }
             .page {
-                max-width: 960px;
+                width: min(100%, 960px);
                 margin: 0 auto;
-                padding: 24px;
+                padding: 24px 16px;
             }
             header {
                 text-align: center;
@@ -22,17 +23,19 @@
             }
             h1 {
                 margin: 0;
-                font-size: 2.4rem;
+                font-size: clamp(2rem, 5vw, 2.4rem);
                 letter-spacing: 0.02em;
             }
             .intro {
                 max-width: 720px;
                 margin: 16px auto 32px;
                 color: #0b3f5d;
+                font-size: clamp(1rem, 1.4vw, 1.1rem);
+                line-height: 1.65;
             }
             .columns {
                 display: grid;
-                grid-template-columns: 1fr 1fr;
+                grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
                 gap: 24px;
             }
             .column {
@@ -44,13 +47,18 @@
             .column h2 {
                 margin-top: 0;
                 color: #0f4a6b;
+                font-size: 1.4rem;
             }
             ol {
                 padding-left: 20px;
+                margin: 0;
             }
-            @media (max-width: 700px) {
-                .columns {
-                    grid-template-columns: 1fr;
+            @media (max-width: 500px) {
+                .page {
+                    padding: 16px 12px;
+                }
+                .column {
+                    padding: 18px;
                 }
             }
         </style>
@@ -63,7 +71,7 @@
             </header>
             <section class="columns">
                 <div class="column">
-                    <h2>Columna 1</h2>
+                    <h2>Características</h2>
                     <ol>
                         <li>Diversidad de especies marinas.</li>
                         <li>Importancia de los arrecifes de coral.</li>
@@ -72,7 +80,7 @@
                     </ol>
                 </div>
                 <div class="column">
-                    <h2>Columna 2</h2>
+                    <h2>Procesos</h2>
                     <ol>
                         <li>Ciclo de nutrientes en los océanos.</li>
                         <li>Protección de hábitats costeros.</li>
